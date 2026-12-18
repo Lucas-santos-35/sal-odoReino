@@ -379,9 +379,9 @@
 
         <div class="border-t border-cream-200 pt-4 space-y-3">
           <label class="block font-semibold uppercase text-slate-500">Sincronização Google Sheets</label>
-          <p class="text-slate-600">Cole aqui a URL do Apps Script (App da Web) ligado à planilha de oradores. Com ela, os agendamentos de oradores sincronizam entre aparelhos: ao abrir o sistema, a cada intervalo abaixo e ao salvar um agendamento. Sem internet, continua funcionando neste aparelho e sincroniza quando voltar.</p>
+          <p class="text-slate-600">Cole o link da planilha publicado pelo Apps Script. Ele precisa terminar em <strong>/exec</strong> (link /dev não funciona). Depois, em Oradores, o Felipe libera cada pessoa.</p>
           <div>
-            <label class="block font-semibold uppercase text-slate-500 mb-1">URL do Apps Script</label>
+            <label class="block font-semibold uppercase text-slate-500 mb-1">Link da planilha (termina em /exec)</label>
             <input type="url" id="sheets-sync-url" class="w-full border border-cream-300 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none" placeholder="https://script.google.com/macros/s/.../exec">
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -406,8 +406,8 @@
             <button onclick="baixarBackupPlanilha()" class="px-3 py-2 bg-cream-200 hover:bg-cream-300 text-brand-900 font-semibold rounded-xl cursor-pointer">Baixar backup da planilha</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openAcessosOradoresModal()" class="px-3 py-2 bg-brand-800 text-white font-semibold rounded-xl cursor-pointer">Acessos Oradores — Felipe Tito libera</button>
-            <span class="text-slate-600">Gestão restrita: criar senha individual, listar sem mostrar senha e revogar.</span>
+            <button onclick="openAcessosOradoresModal()" class="px-3 py-2 bg-brand-800 text-white font-semibold rounded-xl cursor-pointer">Liberar acesso (Felipe)</button>
+            <span class="text-slate-600">Felipe entra, libera nome e senha de cada pessoa e pode revogar.</span>
           </div>
           <details class="bg-white border border-cream-300 rounded-xl px-3 py-2">
             <summary class="font-semibold text-brand-900 cursor-pointer">Passo a passo para ligar a planilha (uma vez só)</summary>
@@ -417,8 +417,8 @@
               <li>Apague o código que estiver lá e cole o conteúdo do arquivo <strong>Code.gs</strong> que acompanha o sistema.</li>
               <li>Clique em <strong>Implantar &gt; Nova implantação &gt; App da Web</strong>. Executar como: <strong>eu</strong>. Quem pode acessar: <strong>qualquer pessoa com o link</strong>. Autorize quando o Google pedir.</li>
               <li>Copie a URL do App da Web (termina em <strong>/exec</strong>) e cole no campo acima, em cada aparelho (Lucas, Márcio e Wátila), com o nome de cada um.</li>
-              <li>Depois de entrar em Oradores, clique em <strong>Testar conexão</strong> e em <strong>Sincronizar agora</strong>. As abas “Oradores” e “AcessosOradores” são criadas sozinhas na planilha.</li>
-              <li>Não compartilhe a planilha com quem só vai editar Oradores. O coordenador Felipe Tito libera nome e senha individual em <strong>Oradores &gt; Acessos Oradores</strong>; a pessoa entra só naquela aba, de outro aparelho, com a URL acima, nome e senha dela.</li>
+              <li>Clique em <strong>Testar conexão</strong>. Se responder, o Felipe entra em <strong>Liberar acesso</strong> e libera cada pessoa. As abas “Oradores” e “AcessosOradores” são criadas sozinhas na planilha.</li>
+              <li>Não compartilhe a planilha com quem só vai editar Oradores. O Felipe libera nome e senha em <strong>Oradores &gt; Liberar acesso (Felipe)</strong>; a pessoa entra só naquela aba, de outro aparelho, com o link /exec, nome e senha dela.</li>
             </ol>
             <p class="mt-2 text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1.5"><strong>Atenção:</strong> a URL sozinha não libera editar: listar, salvar e excluir oradores exige login válido. Mesmo assim, não divulgue essa URL publicamente. E a sincronização é a cada intervalo (padrão 30 segundos), não é instantânea. Se dois mexerem no mesmo agendamento ao mesmo tempo, vale o último que salvar.</p>
           </details>
@@ -475,11 +475,11 @@
   <div id="modal-login-oradores" class="fixed inset-0 bg-brand-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
     <div class="bg-cream-50 rounded-2xl shadow-xl max-w-sm w-full overflow-hidden border border-cream-300 text-xs">
       <div class="px-6 py-4 border-b border-cream-200 flex justify-between items-center bg-cream-100">
-        <h3 class="font-bold text-slate-900">Entrar só em Oradores</h3>
+        <h3 class="font-bold text-slate-900">Entrar em Oradores</h3>
         <button onclick="closeLoginOradoresModal()" class="text-slate-400 cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-3">
-        <p class="text-slate-600">Use o nome e a senha individual que o coordenador Felipe Tito liberou para você. Isso libera editar <strong>só Oradores</strong>; o resto continua travado.</p>
+        <p class="text-slate-600">Use o nome e a senha que o Felipe Tito liberou para você. Se ele ainda não liberou, peça primeiro: sem liberação, não entra. Isso libera <strong>só Oradores</strong>.</p>
         <div>
           <label class="block font-semibold uppercase text-slate-500 mb-1">Seu nome</label>
           <input type="text" id="login-oradores-nome" autocomplete="username" class="w-full border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="Ex.: Wátila Fernandes">
@@ -489,15 +489,15 @@
           <input type="password" id="login-oradores-senha" autocomplete="current-password" onkeydown="if(event.key==='Enter') loginOradores()" class="w-full border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="••••••••">
         </div>
         <div>
-          <label class="block font-semibold uppercase text-slate-500 mb-1">URL do Apps Script</label>
+          <label class="block font-semibold uppercase text-slate-500 mb-1">Link da planilha (termina em /exec)</label>
           <input type="url" id="login-oradores-url" class="w-full border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="https://script.google.com/macros/s/.../exec">
-          <p class="text-[11px] text-slate-500 mt-1">Em outro aparelho, cole a URL que o Felipe passou. Se já estiver salva, pode deixar como está.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Cole o link que o Felipe passou. Não use link terminado em /dev.</p>
         </div>
         <p id="login-oradores-erro" class="text-rose-600 font-medium hidden"></p>
       </div>
       <div class="px-6 py-3 border-t border-cream-200 bg-cream-100 flex justify-end gap-2">
         <button onclick="closeLoginOradoresModal()" class="px-4 py-2 border border-cream-300 bg-white rounded-xl">Cancelar</button>
-        <button onclick="loginOradores()" class="px-4 py-2 bg-brand-800 text-white rounded-xl font-medium">Entrar em Oradores</button>
+        <button onclick="loginOradores()" class="px-4 py-2 bg-brand-800 text-white rounded-xl font-medium">Entrar</button>
       </div>
     </div>
   </div>
@@ -505,35 +505,40 @@
   <div id="modal-acessos-oradores" class="fixed inset-0 bg-brand-950/50 backdrop-blur-sm z-[60] flex items-center justify-center hidden p-4">
     <div class="bg-cream-50 rounded-2xl shadow-xl max-w-lg w-full overflow-hidden flex flex-col max-h-[92vh] border border-cream-300 text-xs">
       <div class="px-6 py-4 border-b border-cream-200 flex justify-between items-center bg-cream-100">
-        <h3 class="font-bold text-slate-900">Acessos Oradores — coordenador Felipe Tito</h3>
+        <h3 class="font-bold text-slate-900">Liberar acesso — Felipe Tito</h3>
         <button onclick="closeAcessosOradoresModal()" class="text-slate-400 cursor-pointer">✕</button>
       </div>
       <div class="p-6 overflow-y-auto space-y-4">
-        <p class="text-slate-600">Gestão restrita. Cada pessoa recebe nome e senha individual para editar <strong>só Oradores</strong>, de outro aparelho. A lista nunca mostra a senha; na planilha ela fica só como hash.</p>
+        <p class="text-slate-600">Siga na ordem: cole o link da planilha, entre como Felipe e libere a pessoa. Cada pessoa edita <strong>só Oradores</strong>.</p>
         <div class="bg-white border border-cream-300 rounded-xl p-3 space-y-2">
-          <p class="font-bold text-brand-900">1. Senha do coordenador</p>
-          <p id="acessos-coordenador-status" class="text-slate-600">Entre com a senha do coordenador para gerenciar e sincronizar os acessos. Na primeira vez, ela é criada.</p>
+          <p class="font-bold text-brand-900">1. Link da planilha</p>
+          <input type="url" id="acessos-oradores-url" class="w-full border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="https://script.google.com/macros/s/.../exec">
+          <p class="text-slate-500">Precisa terminar em /exec. Link /dev é de teste e não funciona.</p>
+        </div>
+        <div class="bg-white border border-cream-300 rounded-xl p-3 space-y-2">
+          <p class="font-bold text-brand-900">2. Entrar como Felipe</p>
+          <p id="acessos-coordenador-status" class="text-slate-600">Na primeira vez, crie a senha do Felipe. Depois, use a mesma senha para liberar ou revogar pessoas.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input type="text" id="acessos-coordenador-nome" value="Felipe Tito" class="border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" aria-label="Nome do coordenador">
-            <input type="password" id="acessos-coordenador-senha" autocomplete="current-password" class="border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="Senha do coordenador (mín. 6)">
+            <input type="password" id="acessos-coordenador-senha" autocomplete="current-password" class="border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="Senha do Felipe (mín. 6)">
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="loginCoordenadorOradores()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Entrar como coordenador</button>
+            <button onclick="loginCoordenadorOradores()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Entrar como Felipe</button>
             <button onclick="sincronizarAcessosOradores()" class="px-3 py-2 bg-cream-200 text-brand-900 rounded-xl font-semibold cursor-pointer">Sincronizar acessos</button>
-            <button onclick="sairCoordenadorOradores()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Sair do coordenador</button>
+            <button onclick="sairCoordenadorOradores()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Sair do Felipe</button>
           </div>
         </div>
         <div class="bg-white border border-cream-300 rounded-xl p-3 space-y-2">
-          <p class="font-bold text-brand-900">2. Liberar uma pessoa</p>
+          <p class="font-bold text-brand-900">3. Liberar uma pessoa</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input type="text" id="acessos-novo-nome" class="border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="Nome da pessoa">
             <input type="password" id="acessos-novo-senha" autocomplete="new-password" class="border border-cream-300 bg-white rounded-xl px-3 py-2 focus:outline-none" placeholder="Senha individual (mín. 6)">
           </div>
           <button onclick="criarAcessoOradores()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Liberar acesso só Oradores</button>
-          <p class="text-slate-500">Passe para a pessoa o link do sistema, a URL do Apps Script, o nome e essa senha. Depois de salvar, a senha não aparece mais aqui.</p>
+          <p class="text-slate-500">Passe para a pessoa: link do sistema, link da planilha /exec, nome e essa senha.</p>
         </div>
         <div>
-          <p class="font-bold text-brand-900 mb-2">3. Quem tem acesso</p>
+          <p class="font-bold text-brand-900 mb-2">4. Quem tem acesso</p>
           <div id="acessos-oradores-lista" class="space-y-2"></div>
         </div>
         <p id="acessos-oradores-erro" class="text-rose-600 font-medium hidden"></p>
@@ -1436,27 +1441,116 @@
       if (el) { el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
       if (msg) showToast(msg);
     }
+    function validarUrlAppsScript(url){
+      const texto = String(url || '').trim();
+      if (!texto) return { ok:false, erro:'Cole o link da planilha que termina em /exec.' };
+      let parsed;
+      try { parsed = new URL(texto); } catch(e) {
+        return { ok:false, erro:'Link da planilha inválido. Cole o link completo que termina em /exec.' };
+      }
+      if (/\/dev\/?$/.test(parsed.pathname)) {
+        return { ok:false, erro:'Esse link termina em /dev e é só de teste. Copie o link do App da Web que termina em /exec.' };
+      }
+      const caminhoOk = /^\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(parsed.pathname);
+      if (parsed.protocol !== 'https:' || parsed.hostname !== 'script.google.com' || !caminhoOk) {
+        return { ok:false, erro:'Link da planilha inválido. Ele precisa ser do Apps Script e terminar em /exec.' };
+      }
+      parsed.search = ''; parsed.hash = '';
+      return { ok:true, url:parsed.toString().replace(/\/$/, '') };
+    }
     function urlSheetsAtual(){
       ensureSyncState();
-      return (state.sheetsSync.url || '').trim();
+      const validacao = validarUrlAppsScript(state.sheetsSync.url || '');
+      return validacao.ok ? validacao.url : '';
     }
     function salvarUrlSheets(url){
       ensureSyncState();
-      if (url) state.sheetsSync.url = String(url).trim();
+      const validacao = validarUrlAppsScript(url);
+      if (!validacao.ok) throw new Error(validacao.erro);
+      state.sheetsSync.url = validacao.url;
       saveState();
-      return urlSheetsAtual();
+      return validacao.url;
+    }
+    function novoRequestIdSheets(){
+      const bytes = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else for (let i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+      return 'req_' + Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    function erroTransporteSheets(detalhe){
+      const erro = new Error('Não consegui falar com a planilha. Confira a internet, se o link termina em /exec, se a implantação está como “qualquer pessoa com o link” e se você publicou uma nova versão com o Code.gs novo.');
+      erro.codigo = 'transporte';
+      erro.detalhe = detalhe || '';
+      return erro;
+    }
+    function jsonpSheets(url, requestId){
+      return new Promise((resolve, reject) => {
+        const callback = '__gestaoLeste_' + requestId.replace(/[^A-Za-z0-9_]/g,'') + '_' + Date.now();
+        const script = document.createElement('script');
+        let terminou = false;
+        const limpar = () => {
+          clearTimeout(timer);
+          try { delete window[callback]; } catch(e) { window[callback] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+        const timer = setTimeout(() => {
+          if (terminou) return; terminou = true; limpar();
+          reject(erroTransporteSheets('tempo esgotado na confirmação'));
+        }, 10000);
+        window[callback] = dados => {
+          if (terminou) return; terminou = true; limpar(); resolve(dados);
+        };
+        script.onerror = () => {
+          if (terminou) return; terminou = true; limpar();
+          reject(erroTransporteSheets('confirmação bloqueada'));
+        };
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = url + sep + 'acao=resultado&request_id=' + encodeURIComponent(requestId) + '&callback=' + encodeURIComponent(callback);
+        document.head.appendChild(script);
+      });
+    }
+    // Transporte sem CORS: a escrita/login vai por POST no-cors (o navegador
+    // não lê a resposta) e a confirmação volta por JSONP usando só um
+    // request_id aleatório. Senha e token nunca vão na URL.
+    async function transporteSheets(payload){
+      const validacao = validarUrlAppsScript(state.sheetsSync && state.sheetsSync.url || '');
+      if (!validacao.ok) throw new Error(validacao.erro);
+      const url = validacao.url;
+      const requestId = novoRequestIdSheets();
+      const corpo = Object.assign({}, payload, { request_id:requestId });
+      let erroPost = null;
+      try {
+        await fetch(url, {
+          method:'POST', mode:'no-cors', redirect:'follow',
+          headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+          body: JSON.stringify(corpo)
+        });
+      } catch(err) { erroPost = err; }
+      const limite = Date.now() + 30000;
+      let ultimoErro = erroPost;
+      while (Date.now() < limite) {
+        try {
+          const dados = await jsonpSheets(url, requestId);
+          if (dados && dados.pendente) {
+            await new Promise(r=>setTimeout(r,700));
+            continue;
+          }
+          if (!dados || dados.ok !== true) {
+            const erro = new Error((dados && dados.erro) || 'A planilha respondeu de um jeito inesperado. Publique uma nova versão com o Code.gs novo e tente de novo.');
+            erro.codigo = dados && dados.codigo;
+            throw erro;
+          }
+          return dados;
+        } catch(err) {
+          if (err && err.codigo && err.codigo !== 'transporte') throw err;
+          ultimoErro = err;
+          await new Promise(r=>setTimeout(r,700));
+        }
+      }
+      throw erroTransporteSheets(String(ultimoErro && ultimoErro.message || ultimoErro || ''));
     }
     async function postSheetsSemCredencial(payload){
-      const url = urlSheetsAtual();
-      if (!url) throw new Error('Cole a URL do Apps Script que o Felipe passou.');
-      const resp = await fetch(url, {
-        method:'POST', redirect:'follow',
-        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const dados = await resp.json();
-      if (!dados || dados.ok !== true) throw new Error((dados && dados.erro) || 'Resposta inesperada da planilha.');
-      return dados;
+      return transporteSheets(payload);
     }
     function openLoginOradoresModal(acaoPendente){
       ensureSyncState();
@@ -1478,9 +1572,9 @@
       const nome = document.getElementById('login-oradores-nome').value.trim();
       const senha = document.getElementById('login-oradores-senha').value;
       const url = document.getElementById('login-oradores-url').value.trim();
-      if (!nome || !senha) { erroLoginOradores('Informe nome e senha individual.'); return; }
-      if (url) salvarUrlSheets(url);
-      if (!urlSheetsAtual()) { erroLoginOradores('Cole a URL do Apps Script que o Felipe passou.'); return; }
+      if (!nome || !senha) { erroLoginOradores('Informe nome e senha que o Felipe liberou.'); return; }
+      try { salvarUrlSheets(url || urlSheetsAtual()); }
+      catch(err) { erroLoginOradores(String(err && err.message || err)); return; }
       try {
         const dados = await postSheetsSemCredencial({ acao:'login_oradores', nome, senha });
         gravarSessaoAcesso(SESSAO_ORADORES_KEY, { token:dados.token, nome:dados.nome || nome, papel:'oradores' });
@@ -1521,7 +1615,7 @@
       ensureAcessosOradoresState();
       const acessos = state.acessosOradores.slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));
       if (!acessos.length) {
-        lista.innerHTML = '<p class="text-slate-500 bg-white border border-cream-300 rounded-xl p-3">Nenhum acesso sincronizado ainda. Entre como coordenador e toque em Sincronizar acessos.</p>';
+        lista.innerHTML = '<p class="text-slate-500 bg-white border border-cream-300 rounded-xl p-3">Ninguém liberado ainda. Entre como Felipe e libere a primeira pessoa acima.</p>';
         return;
       }
       lista.innerHTML = acessos.map(a => `
@@ -1540,7 +1634,7 @@
       const sessao = sessaoCoordenador();
       el.textContent = sessao
         ? 'Coordenador conectado: ' + (sessao.nome || 'Felipe Tito') + '. Pode liberar, revogar e sincronizar acessos.'
-        : 'Entre com a senha do coordenador para gerenciar e sincronizar os acessos. Na primeira vez, ela é criada.';
+        : 'Na primeira vez, crie a senha do Felipe. Depois, use a mesma senha para liberar ou revogar pessoas.';
     }
     function openAcessosOradoresModal(){
       // Gestão de acessos é restrita: exige Restrito liberado neste aparelho.
@@ -1550,6 +1644,8 @@
         return;
       }
       ensureSyncState(); ensureAcessosOradoresState();
+      const campoUrl = document.getElementById('acessos-oradores-url');
+      if (campoUrl) campoUrl.value = (state.sheetsSync.url || '').trim();
       atualizarStatusCoordenadorOradores();
       renderListaAcessosOradores();
       erroAcessosOradores('');
@@ -1563,11 +1659,11 @@
       if (!state.isUnlocked) { erroAcessosOradores('Libere o Restrito antes de gerenciar acessos.'); return; }
       // Só lê a tela de Ajustes se ela estiver aberta; senão os campos
       // vazios apagariam a URL já salva ao abrir Acessos pela aba Oradores.
-      const modalAjustes = document.getElementById('modal-api-key');
-      if (modalAjustes && !modalAjustes.classList.contains('hidden')) lerConfigSyncDaTela();
+      const campoUrl = document.getElementById('acessos-oradores-url');
+      try { salvarUrlSheets((campoUrl && campoUrl.value.trim()) || urlSheetsAtual()); }
+      catch(err) { erroAcessosOradores(String(err && err.message || err)); return; }
       const nome = document.getElementById('acessos-coordenador-nome').value.trim() || 'Felipe Tito';
       const senha = document.getElementById('acessos-coordenador-senha').value;
-      if (!urlSheetsAtual()) { erroAcessosOradores('Cole a URL do Apps Script em Ajustes e Backup primeiro.'); return; }
       if (senha.length < 6) { erroAcessosOradores('Senha do coordenador precisa ter pelo menos 6 caracteres.'); return; }
       try {
         let dados;
@@ -1584,7 +1680,7 @@
         atualizarStatusCoordenadorOradores();
         if (Array.isArray(dados.acessos)) atualizarAcessosOradoresLocais(dados.acessos);
         else await sincronizarAcessosOradores(true);
-        showToast(dados.criado ? 'Senha do coordenador criada. Agora libere quem pode editar só Oradores.' : 'Coordenador conectado.');
+        showToast(dados.criado ? 'Senha do Felipe criada. Agora libere a pessoa no passo 3.' : 'Felipe conectado. Agora libere a pessoa no passo 3.');
         renderCurrentView();
       } catch(err) {
         erroAcessosOradores(String(err && err.message || err));
@@ -1599,7 +1695,7 @@
     async function sincronizarAcessosOradores(silencioso){
       if (!state.isUnlocked) { erroAcessosOradores('Libere o Restrito para sincronizar acessos.'); return { ok:false }; }
       const sessao = sessaoCoordenador();
-      if (!sessao) { erroAcessosOradores('Entre como coordenador para sincronizar os acessos.'); return { ok:false }; }
+      if (!sessao) { erroAcessosOradores('Entre como Felipe primeiro (passo 2).'); return { ok:false }; }
       try {
         const dados = await sheetsPost({ acao:'listar_acessos' }, true);
         atualizarAcessosOradoresLocais(dados.acessos || []);
@@ -1613,7 +1709,7 @@
     }
     async function criarAcessoOradores(){
       if (!state.isUnlocked) { erroAcessosOradores('Libere o Restrito para liberar acesso.'); return; }
-      if (!sessaoCoordenador()) { erroAcessosOradores('Entre como coordenador primeiro.'); return; }
+      if (!sessaoCoordenador()) { erroAcessosOradores('Entre como Felipe primeiro (passo 2), depois libere a pessoa.'); return; }
       const nome = document.getElementById('acessos-novo-nome').value.trim();
       const senha = document.getElementById('acessos-novo-senha').value;
       if (!nome) { erroAcessosOradores('Informe o nome da pessoa.'); return; }
@@ -1653,10 +1749,10 @@
       const sessao = sessaoCoordenador() || sessaoOradores();
       if (state.isUnlocked) {
         return `<div class="bg-white border border-cream-300 rounded-2xl p-3 text-xs flex items-center justify-between gap-3 flex-wrap">
-          <p><strong>Restrito liberado.</strong> ${sessao ? 'Conectado para sincronizar como ' + esc(sessao.nome || '') + '.' : 'Entre como coordenador para sincronizar e liberar acessos.'}</p>
+          <p><strong>Restrito liberado.</strong> ${sessao ? 'Conectado para sincronizar como ' + esc(sessao.nome || '') + '.' : 'Toque em Liberar acesso (Felipe) para liberar pessoas.'}</p>
           <div class="flex gap-2 flex-wrap">
-            <button onclick="openAcessosOradoresModal()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Acessos Oradores</button>
-            ${sessao ? '<button onclick="sairOradores()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Sair do login Oradores</button>' : '<button onclick="openLoginOradoresModal()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Entrar para sincronizar</button>'}
+            <button onclick="openAcessosOradoresModal()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Liberar acesso (Felipe)</button>
+            ${sessao ? '<button onclick="sairOradores()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Sair do login Oradores</button>' : '<button onclick="openLoginOradoresModal()" class="px-3 py-2 border border-cream-300 bg-white rounded-xl font-semibold cursor-pointer">Entrar em Oradores</button>'}
           </div>
         </div>`;
       }
@@ -1667,8 +1763,8 @@
         </div>`;
       }
       return `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs flex items-center justify-between gap-3 flex-wrap">
-        <p>Para editar só Oradores, entre com o nome e a senha individual que o Felipe Tito liberou.</p>
-        <button onclick="openLoginOradoresModal()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Entrar só em Oradores</button>
+        <p>Felipe precisa liberar seu nome e senha primeiro. Depois, entre aqui para editar só Oradores.</p>
+        <button onclick="openLoginOradoresModal()" class="px-3 py-2 bg-brand-800 text-white rounded-xl font-semibold cursor-pointer">Entrar em Oradores</button>
       </div>`;
     }
 
@@ -3375,9 +3471,9 @@
     function sendOradorWhatsApp(idx) { enviarConfirmacaoOrador(idx); }
 
     // ===== ORADORES (agendamento de discursos) + SINCRONIZAÇÃO GOOGLE SHEETS =====
-    // Ponte: GitHub Pages é estático, então o sistema conversa com um Apps Script
-    // publicado como App da Web ligado à planilha. POST vai como text/plain para
-    // evitar preflight de CORS; GET leva os parâmetros na URL. Respostas em JSON.
+    // Ponte: GitHub Pages é estático. Escrita/login vão por POST no-cors e a
+    // confirmação volta por JSONP com request_id aleatório, sem CORS e sem
+    // senha/token na URL.
     // Conflito: último a salvar vence por registro (atualizado_em). Offline: as
     // alterações ficam na fila state.syncPendentes e sobem quando a rede voltar.
     let sheetsSyncTimer = null;
@@ -3476,28 +3572,21 @@
       const sessao = credencialSheets(!!somenteCoordenador);
       if (!sessao) {
         const erro = new Error(somenteCoordenador
-          ? 'Entre como coordenador Felipe Tito para fazer isso.'
+          ? 'Entre como Felipe para fazer isso.'
           : 'Entre em Oradores com nome e senha individual para sincronizar.');
         erro.codigo = 'sem_login';
         throw erro;
       }
       const corpo = Object.assign({}, payload, { token: sessao.token });
-      const resp = await fetch(cfg.url, {
-        method:'POST', redirect:'follow',
-        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify(corpo)
-      });
-      const dados = await resp.json();
-      if (!dados || dados.ok !== true) {
-        const erro = new Error((dados && dados.erro) || 'Resposta inesperada da planilha.');
-        erro.codigo = dados && dados.codigo;
-        if (erro.codigo === 'acesso_revogado') {
+      try {
+        return await transporteSheets(corpo);
+      } catch(erro) {
+        if (erro && erro.codigo === 'acesso_revogado') {
           gravarSessaoAcesso(SESSAO_ORADORES_KEY, null);
           gravarSessaoAcesso(SESSAO_COORDENADOR_KEY, null);
         }
         throw erro;
       }
-      return dados;
     }
     // Mescla a lista vinda da planilha com a local. Retorna registros locais que
     // precisam subir (mais novos ou que a planilha ainda não tem) e ids remotos
@@ -3532,7 +3621,7 @@
       opcoes = opcoes || {};
       ensureSyncState();
       const cfg = state.sheetsSync;
-      if (!cfg.url) { if (!opcoes.silencioso) showToast('Cole a URL do Apps Script em Ajustes e Backup primeiro.'); return { ok:false, motivo:'sem-url' }; }
+      if (!urlSheetsAtual()) { if (!opcoes.silencioso) showToast('Cole o link da planilha que termina em /exec.'); return { ok:false, motivo:'sem-url' }; }
       if (!credencialSheets(false)) {
         cfg.ultimoStatus = 'aguardando login em Oradores';
         saveState(); atualizarStatusSyncUI();
@@ -3571,23 +3660,27 @@
     }
     function sincronizarAgora(){ return sincronizarSheets({ silencioso:false }); }
     async function testarSheetsSync(){
-      lerConfigSyncDaTela();
+      if (!lerConfigSyncDaTela()) return;
       ensureSyncState();
-      if (!state.sheetsSync.url) { showToast('Cole a URL do Apps Script primeiro.'); return; }
-      if (!credencialSheets(false)) { showToast('Entre em Oradores com nome e senha individual para testar a sincronização.'); openLoginOradoresModal(); return; }
       try {
+        const status = await transporteSheets({ acao:'status_acessos' });
+        if (!credencialSheets(false)) {
+          state.sheetsSync.ultimoStatus = status.coordenador_configurado ? 'planilha respondeu; entre em Oradores para sincronizar' : 'planilha respondeu; Felipe ainda precisa criar a senha dele em Liberar acesso';
+          saveState(); atualizarStatusSyncUI();
+          showToast(status.coordenador_configurado ? 'Planilha respondeu. Agora entre em Oradores com nome e senha liberados.' : 'Planilha respondeu. Agora o Felipe cria a senha dele em Liberar acesso.');
+          return;
+        }
         const dados = await sheetsPost({ acao:'testar' });
         state.sheetsSync.ultimoStatus = 'conexão testada, planilha respondeu';
         saveState(); atualizarStatusSyncUI();
         showToast('Conexão ok! A planilha respondeu' + (dados.registros != null ? ' com ' + dados.registros + ' agendamento(s).' : '.'));
       } catch (err) {
-        showToast('Não consegui testar: ' + String(err && err.message || err));
+        showToast(String(err && err.message || err));
       }
     }
     async function enviarBackupPlanilha(){
-      lerConfigSyncDaTela();
-      if (!state.sheetsSync.url) { showToast('Cole a URL do Apps Script primeiro.'); return; }
-      if (!sessaoCoordenador()) { showToast('Backup completo é só do coordenador Felipe Tito. Entre como coordenador em Acessos Oradores.'); openAcessosOradoresModal(); return; }
+      if (!lerConfigSyncDaTela()) return;
+      if (!sessaoCoordenador()) { showToast('Backup completo é só do Felipe. Entre como Felipe em Liberar acesso.'); openAcessosOradoresModal(); return; }
       pedirConfirmacaoTela({
         titulo: 'Enviar backup para a planilha',
         mensagem: 'Enviar o backup completo deste aparelho para a aba Dados da planilha? Isso substitui o backup que estiver lá.',
@@ -3601,9 +3694,8 @@
       });
     }
     async function baixarBackupPlanilha(){
-      lerConfigSyncDaTela();
-      if (!state.sheetsSync.url) { showToast('Cole a URL do Apps Script primeiro.'); return; }
-      if (!sessaoCoordenador()) { showToast('Backup completo é só do coordenador Felipe Tito. Entre como coordenador em Acessos Oradores.'); openAcessosOradoresModal(); return; }
+      if (!lerConfigSyncDaTela()) return;
+      if (!sessaoCoordenador()) { showToast('Backup completo é só do Felipe. Entre como Felipe em Liberar acesso.'); openAcessosOradoresModal(); return; }
       try {
         const dados = await sheetsPost({ acao:'baixar_backup' }, true);
         if (!dados.json) { showToast('Ainda não há backup completo na planilha.'); return; }
@@ -3633,19 +3725,23 @@
     function lerConfigSyncDaTela(){
       ensureSyncState();
       const url = document.getElementById('sheets-sync-url');
-      if (!url) return;
-      state.sheetsSync.url = url.value.trim();
+      if (!url) return true;
+      const validacao = validarUrlAppsScript(url.value);
+      if (!validacao.ok) { showToast(validacao.erro); atualizarStatusSyncUI(); return false; }
+      state.sheetsSync.url = validacao.url;
+      url.value = validacao.url;
       state.sheetsSync.nomeDispositivo = document.getElementById('sheets-sync-nome').value.trim();
       const intervalo = parseInt(document.getElementById('sheets-sync-intervalo').value, 10);
       state.sheetsSync.intervaloSeg = isNaN(intervalo) || intervalo < 10 ? 30 : intervalo;
       state.sheetsSync.automatico = document.getElementById('sheets-sync-auto').checked;
       saveState();
+      return true;
     }
     function reiniciarPollingSync(){
       ensureSyncState();
       if (sheetsSyncTimer) { clearInterval(sheetsSyncTimer); sheetsSyncTimer = null; }
       const cfg = state.sheetsSync;
-      if (cfg.url && cfg.automatico) {
+      if (urlSheetsAtual() && cfg.automatico) {
         sheetsSyncTimer = setInterval(() => sincronizarSheets({ silencioso:true }), Math.max(10, cfg.intervaloSeg || 30) * 1000);
       }
     }
@@ -7708,7 +7804,7 @@
 
     // Config & Backup
     function openApiKeyModal() {
-      if (!state.isUnlocked) { requireAuth(()=>openApiKeyModal()); showToast('Ajustes e Backup são do Restrito. Para Oradores, use Entrar só em Oradores.'); return; }
+      if (!state.isUnlocked) { requireAuth(()=>openApiKeyModal()); showToast('Ajustes e Backup são do Restrito. Para Oradores, use Entrar em Oradores.'); return; }
       ensureSyncState();
       document.getElementById('sheets-sync-url').value = state.sheetsSync.url || '';
       document.getElementById('sheets-sync-nome').value = state.sheetsSync.nomeDispositivo || '';
@@ -7726,7 +7822,7 @@
       if (!state.isUnlocked) { requireAuth(()=>saveApiKey()); return; }
       const p = document.getElementById('user-admin-password').value;
       if (p) state.adminPassword = p;
-      lerConfigSyncDaTela();
+      if (!lerConfigSyncDaTela()) return;
       saveState();
       reiniciarPollingSync();
       closeApiKeyModal();
