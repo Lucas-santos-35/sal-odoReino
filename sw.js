@@ -1,7 +1,7 @@
-const CACHE_NAME = 'congregacao-leste-v73';
+const CACHE_NAME = 'congregacao-leste-v74';
 const urlsToCache = [
-  './index.html?v=73',
-  './manifest.json?v=73'
+  './index.html?v=74',
+  './manifest.json?v=74'
 ];
 
 self.addEventListener('install', event => {
